@@ -50,7 +50,7 @@
     document.querySelectorAll('.rv').forEach(function (el) { rio.observe(el); });
 
     // Vídeos: carregam só ao aparecer (apenas arquivos do próprio site) e pausam fora da tela
-    var LOCAL_VIDEO = /^vid\/[a-z0-9-]+\.mp4$/;
+    var LOCAL_VIDEO = /^[a-z0-9-]+\.mp4$/;
     var vio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         var v = e.target;
@@ -70,7 +70,7 @@
   if (!lb) return;
   var lbi = lb.querySelector('img'), cap = lb.querySelector('.cap');
   var figs = Array.prototype.slice.call(document.querySelectorAll('.gal figure'));
-  var LOCAL_IMG = /^img\/[a-z0-9-]+\.webp$/;
+  var LOCAL_IMG = /^[a-z0-9-]+\.webp$/;
   var cur = 0;
   function big(img) {
     var set = (img.getAttribute('srcset') || '').split(',').map(function (x) { return x.trim().split(' ')[0]; });
